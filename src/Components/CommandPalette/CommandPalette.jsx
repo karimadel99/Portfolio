@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Command } from 'cmdk';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -33,6 +33,30 @@ export default function CommandPalette({ open, setOpen }) {
     if (!open) setCopied(false);
   }, [open]);
 
+  // Modal behaviour. The search field takes focus as it mounts, before any effect
+  // runs, so the element that had focus is noted here, on the render that opens
+  // the palette. Closing gives focus back to it, and Escape closes the palette
+  // wherever focus is.
+  const openerRef = useRef(null);
+  const wasOpen = useRef(false);
+  if (open && !wasOpen.current && typeof document !== 'undefined') {
+    openerRef.current = document.activeElement;
+  }
+  wasOpen.current = open;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onEscape = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => {
+      window.removeEventListener('keydown', onEscape);
+      const opener = openerRef.current;
+      if (opener && opener.isConnected && opener !== document.body) opener.focus();
+    };
+  }, [open, setOpen]);
+
   const close = useCallback(() => setOpen(false), [setOpen]);
 
   const run = (fn) => () => {
@@ -62,7 +86,14 @@ export default function CommandPalette({ open, setOpen }) {
     <AnimatePresence>
       {open && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
           className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[14vh]"
+          onKeyDown={(e) => {
+            // The search field is the only focus stop; items are chosen with the arrow keys.
+            if (e.key === 'Tab') e.preventDefault();
+          }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -91,7 +91,10 @@ export default function Footer() {
           <div className="col-span-12 md:col-span-2 flex md:flex-col md:items-end md:justify-between gap-4 pt-2 md:pt-0">
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              })}
               className="mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-2 hover:text-orange flex items-center gap-1.5 transition-colors"
               aria-label="Back to top"
             >

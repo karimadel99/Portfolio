@@ -65,9 +65,10 @@ body {
 
 ::selection { background: var(--orange); color: #fff; }
 
-/* Focus rings — orange signal, always visible on keyboard nav */
+/* Focus rings: orange signal, always visible on keyboard nav. The deep orange is
+   4.7:1 on light paper (the bright one is 2.5:1); in dark both are the same colour. */
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--orange-deep);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -183,7 +184,7 @@ body {
   transition: color 0.25s ease, background-size 0.35s ease;
 }
 .editorial-link:hover {
-  color: var(--orange);
+  color: var(--orange-deep);
   background-size: 100% 2px;
 }
 

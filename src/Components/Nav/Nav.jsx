@@ -28,6 +28,7 @@ export default function Nav({ onOpenPalette }) {
 
   return (
     <nav
+      aria-label="Primary"
       className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
         scrolled
           ? 'bg-paper/85 backdrop-blur-md border-b border-rule'
@@ -123,8 +124,8 @@ export default function Nav({ onOpenPalette }) {
       {/* Mobile menu drawer */}
       <div
         id="primary-menu"
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out border-t ${
-          isMenuOpen ? 'max-h-80 opacity-100 border-rule' : 'max-h-0 opacity-0 border-transparent'
+        className={`md:hidden overflow-hidden transition-[max-height,opacity,visibility] duration-300 ease-in-out border-t ${
+          isMenuOpen ? 'max-h-80 opacity-100 border-rule visible' : 'max-h-0 opacity-0 border-transparent invisible'
         }`}
       >
         <ul className="px-6 py-4 flex flex-col gap-4 bg-paper/95 backdrop-blur-md">
