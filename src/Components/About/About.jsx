@@ -217,7 +217,7 @@ export default function About() {
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <Icon size={18} className="shrink-0 text-ink-2 group-hover:text-orange transition-colors duration-200" aria-hidden />
-                      <span className="serif-display text-xl lg:text-2xl text-ink leading-tight group-hover:text-blue dark:group-hover:text-blue-lit transition-colors duration-200">
+                      <span className="serif-display text-xl xl:text-2xl text-ink leading-tight group-hover:text-blue dark:group-hover:text-blue-lit transition-colors duration-200">
                         {name}
                       </span>
                     </li>

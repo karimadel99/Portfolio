@@ -23,7 +23,7 @@ export default function ProjectCard({ project, index, accent = false }) {
       </div>
 
       <div className="flex flex-col flex-1 p-5 md:p-6 gap-3">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 className="serif-display text-2xl md:text-3xl text-ink leading-tight">
             {project.title}
           </h3>
