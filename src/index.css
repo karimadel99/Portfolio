@@ -54,7 +54,7 @@
 html, body {
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
 }
 
@@ -65,9 +65,10 @@ body {
 
 ::selection { background: var(--orange); color: #fff; }
 
-/* Focus rings — orange signal, always visible on keyboard nav */
+/* Focus rings: orange signal, always visible on keyboard nav. The deep orange is
+   4.7:1 on light paper (the bright one is 2.5:1); in dark both are the same colour. */
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--orange-deep);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -137,7 +138,7 @@ body {
    ───────────────────────────────────────────────────────────── */
 
 .eyebrow {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -148,13 +149,13 @@ body {
 .dark .eyebrow { color: var(--blue-lit); }
 
 .serif-display {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Fraunces Variable', Georgia, serif;
   font-optical-sizing: auto;
   letter-spacing: -0.02em;
   font-weight: 500;
 }
 
-.mono { font-family: 'JetBrains Mono', monospace; }
+.mono { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; }
 
 .rule {
   height: 1px;
@@ -164,7 +165,7 @@ body {
 
 /* Section index number — big, bold, behind / beside content */
 .section-index {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: var(--ink-3);
@@ -183,7 +184,7 @@ body {
   transition: color 0.25s ease, background-size 0.35s ease;
 }
 .editorial-link:hover {
-  color: var(--orange);
+  color: var(--orange-deep);
   background-size: 100% 2px;
 }
 
@@ -196,7 +197,7 @@ body {
   align-items: center;
   gap: 0.55rem;
   padding: 0.78rem 1.25rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -240,7 +241,7 @@ body {
   align-items: center;
   gap: 0.3rem;
   padding: 0.18rem 0.55rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--ink-2);
@@ -357,7 +358,7 @@ body {
   border: none;
   outline: none;
   padding: 0.95rem 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.85rem;
   color: var(--ink);
 }
@@ -371,7 +372,7 @@ body {
 }
 
 .cmdk-group [cmdk-group-heading] {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -384,7 +385,7 @@ body {
   align-items: center;
   gap: 0.7rem;
   padding: 0.6rem 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-size: 0.8rem;
   color: var(--ink-2);
   cursor: pointer;

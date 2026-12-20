@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Footer from '../Footer/Footer';
@@ -8,9 +8,25 @@ import CommandPalette from '../CommandPalette/CommandPalette';
 import CursorFollower from '../UI/CursorFollower';
 import ScrollProgress from '../UI/ScrollProgress';
 
+// Runs when a new page's <main> mounts. After a client-side navigation it puts the
+// reader at the top of the new page and moves focus to <main>, so keyboard and
+// screen-reader users land on the new content instead of the link they left.
+function RouteFocus({ firstLoad }) {
+  useEffect(() => {
+    if (firstLoad.current) {
+      firstLoad.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  }, [firstLoad]);
+  return null;
+}
+
 export default function Layout() {
   const { pathname } = useLocation();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const firstLoad = useRef(true);
 
   return (
     <>
@@ -38,8 +54,10 @@ export default function Layout() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-          className="pt-20"
+          tabIndex={-1}
+          className="pt-20 focus:outline-none"
         >
+          <RouteFocus firstLoad={firstLoad} />
           <Outlet />
         </motion.main>
       </AnimatePresence>

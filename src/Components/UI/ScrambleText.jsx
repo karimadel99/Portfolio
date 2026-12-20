@@ -6,7 +6,8 @@ const GLYPHS = '!<>-_\\/[]{}—=+*^?#λΔ01';
 /**
  * Cycles through phrases with a terminal-style "decoder" scramble:
  * characters flicker through random glyphs before resolving.
- * Falls back to a simple swap when the user prefers reduced motion.
+ * Stays on the first phrase when the user prefers reduced motion.
+ * Screen readers get the first phrase once; the animated glyphs are hidden from them.
  */
 export default function ScrambleText({ phrases, hold = 2200, className = '' }) {
   const reduced = useReducedMotion();
@@ -17,11 +18,9 @@ export default function ScrambleText({ phrases, hold = 2200, className = '' }) {
 
   useEffect(() => {
     if (reduced) {
-      const id = setInterval(() => {
-        indexRef.current = (indexRef.current + 1) % phrases.length;
-        setChars(phrases[indexRef.current].split('').map((c) => ({ c, scrambling: false })));
-      }, hold + 900);
-      return () => clearInterval(id);
+      indexRef.current = 0;
+      setChars(phrases[0].split('').map((c) => ({ c, scrambling: false })));
+      return undefined;
     }
 
     let rafId = 0;
@@ -82,12 +81,15 @@ export default function ScrambleText({ phrases, hold = 2200, className = '' }) {
   }, [phrases, hold, reduced]);
 
   return (
-    <span className={className} aria-label={phrases[indexRef.current]} role="text">
-      {chars.map((ch, i) => (
-        <span key={i} aria-hidden="true" className={ch.scrambling ? 'text-ink-3' : undefined}>
-          {ch.c}
-        </span>
-      ))}
+    <span className={className}>
+      <span className="sr-only">{phrases[0]}</span>
+      <span aria-hidden="true">
+        {chars.map((ch, i) => (
+          <span key={i} className={ch.scrambling ? 'text-ink-3' : undefined}>
+            {ch.c}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

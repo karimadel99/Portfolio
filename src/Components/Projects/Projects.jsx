@@ -41,14 +41,13 @@ export default function Projects() {
             {/* View toggle */}
             <div className="col-span-12 md:col-span-4 flex md:justify-end">
               <div
-                role="tablist"
+                role="group"
                 aria-label="View projects as"
                 className="inline-flex border border-rule"
               >
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={view === 'index'}
+                  aria-pressed={view === 'index'}
                   onClick={() => setView('index')}
                   className={`px-4 py-2 mono text-[0.72rem] uppercase tracking-[0.14em] flex items-center gap-2 transition-colors ${
                     view === 'index' ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2'
@@ -58,8 +57,7 @@ export default function Projects() {
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={view === 'grid'}
+                  aria-pressed={view === 'grid'}
                   onClick={() => setView('grid')}
                   className={`px-4 py-2 mono text-[0.72rem] uppercase tracking-[0.14em] flex items-center gap-2 transition-colors ${
                     view === 'grid' ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2'
@@ -92,13 +90,17 @@ export default function Projects() {
             </div>
           ) : (
             <ul className="border-t border-rule">
-              {projects.map((p, i) => (
+              {projects.map((p, i) => {
+                // Row target: the live demo, else the public repo, else nothing (private work).
+                const href = p.demo ?? p.repo ?? undefined;
+                const rowLabel = p.demo ? 'open live demo' : p.repo ? 'open source code on GitHub' : 'private client work';
+                return (
                 <li key={p.title} className="group border-b border-rule">
                   <a
-                    href={p.demo ?? undefined}
-                    target={p.demo ? '_blank' : undefined}
-                    rel={p.demo ? 'noopener noreferrer' : undefined}
-                    aria-label={p.demo ? `${p.title} — open live demo` : `${p.title} — private client work`}
+                    href={href}
+                    target={href ? '_blank' : undefined}
+                    rel={href ? 'noopener noreferrer' : undefined}
+                    aria-label={`${p.title} — ${rowLabel}`}
                     className="grid grid-cols-12 gap-3 md:gap-6 items-center py-6 md:py-8 px-2 md:px-3 transition-colors duration-300 hover:bg-blue-ghost relative"
                   >
                     {/* Index */}
@@ -129,9 +131,9 @@ export default function Projects() {
                     {/* Year + Arrow */}
                     <div className="col-span-12 md:col-span-3 flex items-center justify-between md:justify-end gap-4 md:gap-6">
                       <span className="mono text-sm text-ink-3">{p.year}</span>
-                      {p.demo ? (
+                      {href ? (
                         <span className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-2 flex items-center gap-1.5 group-hover:text-orange transition-all">
-                          Open
+                          {p.demo ? 'Open' : 'Source'}
                           <FaArrowRight size={10} className="transition-transform group-hover:translate-x-1" />
                         </span>
                       ) : (
@@ -152,13 +154,13 @@ export default function Projects() {
 
                   {/* Secondary links — visible on mobile, hover-revealed desktop */}
                   {(p.repo || p.demo) && (
-                  <div className="px-2 md:px-3 pb-4 md:pb-3 flex gap-5 md:opacity-0 md:group-hover:opacity-100 md:max-h-0 md:group-hover:max-h-12 md:overflow-hidden transition-all duration-300">
+                  <div className="px-2 md:px-3 pt-1 md:pt-0 pb-2 md:pb-1 flex gap-5 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 md:max-h-0 md:group-hover:max-h-12 md:group-focus-within:max-h-12 md:overflow-hidden transition-all duration-300">
                     {p.repo && (
                       <a
                         href={p.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange transition-colors flex items-center gap-1.5"
+                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange-deep transition-colors flex items-center gap-1.5 py-2"
                       >
                         <FaGithub size={11} /> Source
                       </a>
@@ -168,7 +170,7 @@ export default function Projects() {
                         href={p.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange transition-colors flex items-center gap-1.5"
+                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange-deep transition-colors flex items-center gap-1.5 py-2"
                       >
                         <FaExternalLinkAlt size={10} /> Demo
                       </a>
@@ -178,7 +180,7 @@ export default function Projects() {
                         href={p.guides}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange transition-colors"
+                        className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-3 hover:text-orange-deep transition-colors py-2"
                       >
                         Guides I wrote
                       </a>
@@ -186,7 +188,8 @@ export default function Projects() {
                   </div>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

@@ -37,7 +37,7 @@ export const PAGES = {
   '/projects': {
     title: 'Work — Karim Adel',
     description:
-      'Selected projects by Karim Adel: ResuForge (AI resume builder), a supply-chain optimization dashboard, Job Connect and more, plus guides on CVs and ATS.',
+      'Selected projects by Karim Adel: ResuForge (AI resume builder), claude-review-crew (Claude Code review plugin), a supply-chain dashboard, plus CV guides.',
   },
   '/contact': {
     title: 'Contact Karim Adel — Freelance & Collaboration',

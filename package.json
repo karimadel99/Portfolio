@@ -10,9 +10,13 @@
     "preview": "vite preview",
     "favicons": "node scripts/build-favicons.mjs",
     "og": "node scripts/build-og.mjs",
+    "images": "node scripts/optimize-images.mjs",
     "dev:ssr": "vite-react-ssg dev"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.38.0",
     "react": "^18.3.1",
@@ -36,8 +40,7 @@
     "postcss": "^8.4.45",
     "sharp": "^0.34.5",
     "tailwindcss": "^3.4.10",
-    "vite": "^5.4.1",
-    "vite-plugin-imagemin": "^0.6.1"
+    "vite": "^5.4.1"
   },
   "engines": {
     "node": "24.x"

@@ -1,9 +1,10 @@
-import emarket from '@/assets/e-market.png';
-import cloudy from '@/assets/cloudy.png';
-import games from '@/assets/gameReview.png';
-import resuforge from '@/assets/resuforge.png';
-import jobconnect from '@/assets/jobconnect.png';
+import emarket from '@/assets/e-market.webp';
+import cloudy from '@/assets/cloudy.webp';
+import games from '@/assets/gameReview.webp';
+import resuforge from '@/assets/resuforge.webp';
+import jobconnect from '@/assets/jobconnect.webp';
 import supplychain from '@/assets/supplychain.svg';
+import reviewCrew from '@/assets/review-crew.webp';
 
 export const projects = [
   {
@@ -17,6 +18,18 @@ export const projects = [
     year: 2026,
     featured: true,
     status: 'private',
+  },
+  {
+    title: 'claude-review-crew',
+    image: reviewCrew,
+    repo: 'https://github.com/karimadel99/claude-review-crew',
+    demo: null,
+    description: 'Open-source Claude Code plugin. One /review command routes a diff to the specialist reviewers it needs (security, performance, tests, accessibility, API contract and more), runs them in parallel, and merges their findings into a single ranked report.',
+    tags: ['Claude Code', 'AI agents', 'Prompt engineering', 'Open source'],
+    role: 'Solo · Open source',
+    year: 2026,
+    featured: true,
+    status: 'open-source',
   },
   {
     title: 'ResuForge',
