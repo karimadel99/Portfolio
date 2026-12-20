@@ -8,9 +8,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['"Inter Tight"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        // Family names as registered by the @fontsource-variable packages (see src/main.jsx).
+        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        sans: ['"Inter Tight Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
       },
       colors: {
         // CSS-variable driven so .dark class fully re-themes.
