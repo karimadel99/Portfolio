@@ -15,8 +15,8 @@ const PRELOAD_FONTS = [
   'inter-tight-latin-wght-normal',
 ];
 
-function trimPreloads(html) {
-  return html.replace(/<link\b[^>]*\brel="preload"[^>]*>/g, (tag) => {
+function trimPreloads(page) {
+  return page.replace(/<link\b[^>]*\brel="preload"[^>]*>/g, (tag) => {
     const kind = tag.match(/\bas="([^"]+)"/)?.[1];
     if (kind !== 'font' && kind !== 'image') return tag;
     const file = (tag.match(/\bhref="([^"]+)"/)?.[1] ?? '').split('/').pop();
@@ -35,7 +35,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     dirStyle: 'flat', // /about -> about.html; served at /about via cleanUrls in vercel.json
     // Skip the client-only catch-all route; /404 is prerendered as 404.html.
     includedRoutes: (paths) => paths.filter((p) => !p.includes('*') && !p.includes(':')),
-    onPageRendered: (_route, html) => trimPreloads(html),
+    onPageRendered: (_route, page) => trimPreloads(page),
   },
   build: {
     rollupOptions: {
