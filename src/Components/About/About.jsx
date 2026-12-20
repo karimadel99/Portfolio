@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa';
-import { skills } from '@/data/skills';
+import { skills, skillGroups } from '@/data/skills';
 import { useInView } from '@/hooks/useInView';
 import Seo from '../Seo/Seo';
 
@@ -58,16 +58,10 @@ const GLANCE = [
   { label: 'Location',  value: 'Cairo, Egypt · works remotely with EU and MENA teams' },
 ];
 
-const TOOLKIT_GROUPS = [
-  { key: 'core',    label: 'Core' },
-  { key: 'styling', label: 'Styling' },
-  { key: 'tooling', label: 'Tooling' },
-];
-
 export default function About() {
   const { ref: forwardRef, inView: forwardInView } = useInView();
 
-  const grouped = TOOLKIT_GROUPS.map(g => ({
+  const grouped = skillGroups.map(g => ({
     ...g,
     items: skills.filter(s => s.category === g.key),
   }));
@@ -206,23 +200,23 @@ export default function About() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 lg:gap-x-12 lg:gap-y-16">
             {grouped.map(({ key, label, items }) => (
               <div key={key} className="border-t border-rule pt-6">
-                <p className="mono text-[0.7rem] uppercase tracking-[0.2em] text-ink-3 mb-5">
+                <h3 className="mono text-[0.7rem] font-normal uppercase tracking-[0.2em] text-ink-3 mb-5">
                   {label}
-                </p>
-                <ul className="flex flex-col gap-3">
+                </h3>
+                <ul className="flex flex-col gap-2.5 md:gap-3">
                   {items.map(({ icon: Icon, label: name }, idx) => (
                     <li
                       key={name}
                       className="flex items-baseline gap-3 group cursor-default"
                     >
-                      <span className="mono text-[0.65rem] text-ink-3 w-7">
+                      <span className="mono text-[0.65rem] text-ink-3 w-7 shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <Icon size={18} className="text-ink-2 group-hover:text-orange transition-colors duration-200" aria-hidden />
-                      <span className="serif-display text-xl md:text-2xl text-ink leading-none group-hover:text-blue dark:group-hover:text-blue-lit transition-colors duration-200">
+                      <Icon size={18} className="shrink-0 text-ink-2 group-hover:text-orange transition-colors duration-200" aria-hidden />
+                      <span className="serif-display text-xl lg:text-2xl text-ink leading-tight group-hover:text-blue dark:group-hover:text-blue-lit transition-colors duration-200">
                         {name}
                       </span>
                     </li>
