@@ -1,7 +1,9 @@
+// A short cut of src/data/skills.js; keep the names in line with it.
 const STACK = [
-  'React', 'Next.js', 'TypeScript', 'Tailwind', 'Framer Motion',
-  'Redux', 'Node', 'Vite', 'Groq', 'Llama 3', 'OpenAI',
-  'Python', 'REST', 'Git', 'Figma', 'Vercel',
+  'React', 'Next.js', 'TypeScript', 'Node.js', 'Turborepo',
+  'Tailwind', 'Framer Motion', 'LLM integration', 'Claude Code agents',
+  'Multi-agent workflows', 'Playwright', 'Vitest', 'Supabase',
+  'OpenAPI', 'Python', 'Vercel',
 ];
 
 export default function Marquee() {

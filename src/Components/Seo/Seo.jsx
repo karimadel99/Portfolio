@@ -18,8 +18,9 @@ const person = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Helwan University' },
   address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
   knowsAbout: [
-    'React', 'TypeScript', 'Next.js', 'Turborepo', 'Tailwind CSS',
-    'LLM integration', 'Applicant tracking systems',
+    'React', 'TypeScript', 'Next.js', 'Node.js', 'Turborepo', 'Tailwind CSS',
+    'LLM integration', 'Prompt design', 'Claude Code agents', 'Multi-agent workflows',
+    'Playwright', 'Arabic and RTL interfaces', 'Applicant tracking systems',
   ],
   sameAs: PERSON.sameAs,
 };
@@ -51,6 +52,16 @@ const EXTRA = new Map(Object.entries({
       operatingSystem: 'Web',
       inLanguage: ['en', 'ar'],
       description: 'AI resume builder for English and Arabic CVs, with an ATS score check.',
+      creator: { '@id': PERSON_ID },
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: 'claude-review-crew',
+      url: 'https://github.com/karimadel99/claude-review-crew',
+      codeRepository: 'https://github.com/karimadel99/claude-review-crew',
+      runtimePlatform: 'Claude Code',
+      license: 'https://opensource.org/licenses/MIT',
+      description: 'Open-source Claude Code plugin that routes a diff to specialist reviewers, runs them in parallel and merges their findings into one ranked report.',
       creator: { '@id': PERSON_ID },
     },
   ],

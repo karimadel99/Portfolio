@@ -52,9 +52,10 @@ const GLANCE = [
   { label: 'Also',      value: 'Part-time Software Engineer, Datalentech (since August 2025)' },
   { label: 'Builds',    value: 'Four web portals for a patient-support platform, as architect and sole frontend builder' },
   { label: 'Product',   value: 'ResuForge, an AI resume builder for English and Arabic CVs, launched October 2026' },
+  { label: 'Open source', value: 'claude-review-crew, a multi-agent code review plugin for Claude Code' },
   { label: 'Education', value: 'B.Sc. Computer Science & Artificial Intelligence, Helwan University, 2025' },
   { label: 'Teaching',  value: '250+ students taught at Mind Builders Academy, 2023–2024' },
-  { label: 'Stack',     value: 'React, TypeScript, Next.js, Turborepo, Tailwind CSS, Playwright, LLM APIs' },
+  { label: 'Stack',     value: 'React, TypeScript, Next.js, Node.js, Turborepo, Tailwind CSS, Playwright, LLM integration, Claude Code agents' },
   { label: 'Location',  value: 'Cairo, Egypt · works remotely with EU and MENA teams' },
 ];
 
