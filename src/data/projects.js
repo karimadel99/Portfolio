@@ -1,8 +1,8 @@
-import emarket from '@/assets/e-market.png';
-import cloudy from '@/assets/cloudy.png';
-import games from '@/assets/gameReview.png';
-import resuforge from '@/assets/resuforge.png';
-import jobconnect from '@/assets/jobconnect.png';
+import emarket from '@/assets/e-market.webp';
+import cloudy from '@/assets/cloudy.webp';
+import games from '@/assets/gameReview.webp';
+import resuforge from '@/assets/resuforge.webp';
+import jobconnect from '@/assets/jobconnect.webp';
 import supplychain from '@/assets/supplychain.svg';
 import reviewCrew from '@/assets/review-crew.webp';
 

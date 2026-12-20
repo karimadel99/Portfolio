@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'url';
 import path from 'path';
-import viteImagemin from 'vite-plugin-imagemin';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,15 +25,8 @@ function trimPreloads(html) {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [
-    react(),
-    viteImagemin({
-      webp: { quality: 80 },
-      optipng: { optimizationLevel: 5 },
-      mozjpeg: { quality: 80 },
-      svgo: { plugins: [{ name: 'removeViewBox', active: false }] },
-    }),
-  ],
+  // No image plugin: rasters in src/assets are committed as WebP (npm run images).
+  plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
