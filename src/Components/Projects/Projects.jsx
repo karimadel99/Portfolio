@@ -92,13 +92,17 @@ export default function Projects() {
             </div>
           ) : (
             <ul className="border-t border-rule">
-              {projects.map((p, i) => (
+              {projects.map((p, i) => {
+                // Row target: the live demo, else the public repo, else nothing (private work).
+                const href = p.demo ?? p.repo ?? undefined;
+                const rowLabel = p.demo ? 'open live demo' : p.repo ? 'open source code on GitHub' : 'private client work';
+                return (
                 <li key={p.title} className="group border-b border-rule">
                   <a
-                    href={p.demo ?? undefined}
-                    target={p.demo ? '_blank' : undefined}
-                    rel={p.demo ? 'noopener noreferrer' : undefined}
-                    aria-label={p.demo ? `${p.title} — open live demo` : `${p.title} — private client work`}
+                    href={href}
+                    target={href ? '_blank' : undefined}
+                    rel={href ? 'noopener noreferrer' : undefined}
+                    aria-label={`${p.title} — ${rowLabel}`}
                     className="grid grid-cols-12 gap-3 md:gap-6 items-center py-6 md:py-8 px-2 md:px-3 transition-colors duration-300 hover:bg-blue-ghost relative"
                   >
                     {/* Index */}
@@ -129,9 +133,9 @@ export default function Projects() {
                     {/* Year + Arrow */}
                     <div className="col-span-12 md:col-span-3 flex items-center justify-between md:justify-end gap-4 md:gap-6">
                       <span className="mono text-sm text-ink-3">{p.year}</span>
-                      {p.demo ? (
+                      {href ? (
                         <span className="mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-2 flex items-center gap-1.5 group-hover:text-orange transition-all">
-                          Open
+                          {p.demo ? 'Open' : 'Source'}
                           <FaArrowRight size={10} className="transition-transform group-hover:translate-x-1" />
                         </span>
                       ) : (
@@ -186,7 +190,8 @@ export default function Projects() {
                   </div>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

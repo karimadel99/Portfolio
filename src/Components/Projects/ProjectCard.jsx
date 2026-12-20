@@ -81,8 +81,8 @@ export default function ProjectCard({ project, index, accent = false }) {
               />
             </a>
           ) : (
-            <span className="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">
-              Private client work
+            <span className={`mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3 ${project.repo ? 'ml-auto' : ''}`}>
+              {project.status === 'open-source' ? 'Open source' : 'Private client work'}
             </span>
           )}
         </div>

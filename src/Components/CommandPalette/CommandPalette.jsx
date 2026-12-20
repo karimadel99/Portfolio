@@ -155,11 +155,11 @@ export default function CommandPalette({ open, setOpen }) {
 
                 <Command.Group heading="Projects" className="cmdk-group">
                   {projects
-                    .filter((p) => p.demo)
+                    .filter((p) => p.demo || p.repo)
                     .map((p) => (
                       <Command.Item
                         key={p.title}
-                        onSelect={run(() => window.open(p.demo, '_blank', 'noopener'))}
+                        onSelect={run(() => window.open(p.demo || p.repo, '_blank', 'noopener'))}
                         className="cmdk-item"
                         keywords={p.tags}
                       >

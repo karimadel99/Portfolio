@@ -4,6 +4,7 @@ import games from '@/assets/gameReview.png';
 import resuforge from '@/assets/resuforge.png';
 import jobconnect from '@/assets/jobconnect.png';
 import supplychain from '@/assets/supplychain.svg';
+import reviewCrew from '@/assets/review-crew.webp';
 
 export const projects = [
   {
@@ -30,6 +31,18 @@ export const projects = [
     year: 2025,
     featured: true,
     status: 'live',
+  },
+  {
+    title: 'claude-review-crew',
+    image: reviewCrew,
+    repo: 'https://github.com/karimadel99/claude-review-crew',
+    demo: null,
+    description: 'Open-source Claude Code plugin. One /review command routes a diff to the specialist reviewers it needs (security, performance, tests, accessibility, API contract and more), runs them in parallel, and merges their findings into a single ranked report.',
+    tags: ['Claude Code', 'AI agents', 'Prompt engineering', 'Open source'],
+    role: 'Solo · Open source',
+    year: 2026,
+    featured: true,
+    status: 'open-source',
   },
   {
     title: 'Job Connect',
